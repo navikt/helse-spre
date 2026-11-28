@@ -1,4 +1,20 @@
-Appen er ansvarlig for å formidle status for hva spleis gjør med søknader og inntektsmeldinger den behandler, til team Flex og team HAG.
+# spre-oppgaver
 
-Se README-ene til [flex](https://github.com/navikt/sykepengesoknad-arkivering-oppgave/blob/eccce4ed80ef2854e69357439fcebd8e9b91ffc0/README.md)
-og [HAG](https://github.com/navikt/spinosaurus/blob/26ba2cc4f1a10f92b785ed995fcefc3e27e32a3c/README.md) for mer info.
+Forteller Team Flex og Team Helsearbeidsgiver (HAG) hva Spleis gjør med søknader og inntektsmeldinger. De bruker svaret til å avgjøre om dokumentet skal bli en oppgave i Gosys.
+
+## Hva appen gjør
+
+Appen følger hver søknad og inntektsmelding fra den kommer inn til Spleis er ferdig med den, og sender én av disse beskjedene om dokumentet:
+
+- **Ferdigbehandlet:** Spleis har behandlet dokumentet, så det trengs ingen oppgave.
+- **Opprett oppgave:** Spleis kan ikke behandle dokumentet, så en saksbehandler må se på det i Gosys.
+- **Utsett:** Spleis er ikke ferdig ennå. Beskjeden har et tidspunkt for hvor lenge det skal ventes.
+
+Søknader og inntektsmeldinger som bare gjelder arbeidsgiverperioden, får egne beskjeder.
+
+Se README-ene til [Flex](https://github.com/navikt/sykepengesoknad-arkivering-oppgave) og [HAG](https://github.com/navikt/spinosaurus) for hva som skjer på deres side.
+
+## Integrasjoner
+
+- **Mottar** søknader, inntektsmeldinger og hendelser fra Spleis på rapiden.
+- **Sender** beskjedene på topicen `tbd.spre-oppgaver`, som `sykepengesoknad-arkivering-oppgave` (Flex) og `spinosaurus` (HAG) leser. Topicen er definert i [`.nais/topic-spre-oppgaver.yaml`](../.nais/topic-spre-oppgaver.yaml).

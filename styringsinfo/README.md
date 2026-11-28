@@ -1,6 +1,18 @@
-# Styringsinfo
+# spre-styringsinfo
 
-Denne appen er ansvarlig for å snuse på hendelser som kan være interessante for nedstrøms-data-analyse. Formålet er å hjelpe styringsenheten(e?) å ta gode og rette avgjørelser.
+Lagrer hendelser om behandlingene i Spleis, slik at de kan brukes til styringsinformasjon og statistikk.
+
+## Hva appen gjør
+
+Appen lytter på hendelser i livsløpet til en behandling, for eksempel at den er opprettet, sendt til godkjenning, godkjent, avvist, vedtatt, annullert eller forkastet. For hver hendelse lagrer den en ny versjon av behandlingen i en egen database. Den slår også opp hvilken enhet saksbehandleren og beslutteren hører til.
+
+Databasen speiles til BigQuery med Datastream. Der brukes dataene videre i dataprodukter og analyser.
+
+## Integrasjoner
+
+- **Mottar** hendelser fra Spleis og Spesialist på rapiden.
+- **Henter** aktør-id fra Speed og enheten til saksbehandleren fra NOM (`nom-api`).
+- **Sender** dataene til BigQuery gjennom Datastream.
 
 ## Håndtere feilsitasjon ved manglende tags
 

@@ -5,6 +5,20 @@
 [![Build subsumsjon](https://github.com/navikt/helse-spre/actions/workflows/subsumsjon.yml/badge.svg)](https://github.com/navikt/helse-spre/actions/workflows/subsumsjon.yml)
 [![Build sykmeldt](https://github.com/navikt/helse-spre/actions/workflows/sykmeldt.yml/badge.svg)](https://github.com/navikt/helse-spre/actions/workflows/sykmeldt.yml)
 
+Apper som lytter på hendelser fra Spleis og Spesialist og sprer informasjonen videre, til andre team, til arkivet eller til analyse. Hver app har en egen README med mer om integrasjonene.
+
+## Apper
+
+| App | Hva den gjør | Mottaker |
+|---|---|---|
+| [gosys](gosys/README.md) | Journalfører notater om vedtak, annulleringer og feriepenger | Joark og Gosys |
+| [oppgaver](oppgaver/README.md) | Forteller hva Spleis gjør med søknader og inntektsmeldinger, så det kan opprettes oppgaver i Gosys ved behov | Team Flex, Team Helsearbeidsgiver |
+| [styringsinfo](styringsinfo/README.md) | Lagrer hendelser om behandlingene til styringsinformasjon og statistikk | BigQuery |
+| [subsumsjon](subsumsjon/README.md) | Sender subsumsjonene videre til etterlevelsesstrømmen | `flex.omrade-helse-etterlevelse` |
+| [sykmeldt](sykmeldt/README.md) | Sender inntekter fra a-ordningen som skal forelegges den sykmeldte | Team Flex |
+
+Modulen [felles](felles) er et bibliotek som appene deler.
+
 ## Legge til en ny gradle-modul
 
 Lag en mappe og sørg for at det finnes en `build.gradle.kts` der.
