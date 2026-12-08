@@ -12,6 +12,9 @@ spec:
   gcp:
     sqlInstances:
       - type: POSTGRES_17
+        maintenance:
+          day: 1
+          hour: 3 # UTC: kl. 04 norsk vintertid, kl. 05 sommertid
         tier: db-custom-4-16384
         name: spre-gosys
         diskAutoresize: true
